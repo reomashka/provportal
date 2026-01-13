@@ -2,10 +2,10 @@ import {
     pgTable,
     text,
     integer,
-    numeric,
     boolean,
     pgEnum,
-    json,
+    jsonb,
+    real,
 } from "drizzle-orm/pg-core";
 
 export const TransportClass = pgEnum("transport_class", [
@@ -27,6 +27,7 @@ export const Showroom = pgEnum("showroom", [
     "ROFL",
     "WORLD_OF_AUTO",
     "OGONEK",
+    "MIRBUS",
 ]);
 
 // Топливо
@@ -83,6 +84,7 @@ export const TransportType = pgEnum("transport_type", [
     "PICKUP",
     "CABRIOLET",
     "MOTOCYCLE",
+    "MINIVAN",
 ]);
 
 // Тип привода
@@ -90,11 +92,11 @@ export const DriveType = pgEnum("drive_type", ["FRONT", "REAR", "ALL"]);
 
 export type TransportCustomization = {
     paint: {
-        interior: string | null;
-        primary: string | null;
-        secondary: string | null;
-        tertiary: string | null;
-        antichrome: boolean | null;
+        interior: boolean;
+        primary: boolean;
+        secondary: boolean;
+        tertiary: boolean;
+        antichrome: boolean;
     };
     accessories: { name: string; price: number }[];
     rims: string | null;
@@ -105,9 +107,9 @@ export const transport = pgTable("transport", {
     name: text("name").notNull(),
     uniqueName: text("unique_name").notNull(),
     price: integer("price"),
-    fullSpeed: integer("full_speed"),
-    speed100Time: numeric("speed_100_time"),
-    speedMaxTime: numeric("speed_max_time"),
+    topSpeed: integer("top_speed"),
+    time0To100: real("time_0_100"),
+    timeToTopSpeed: real("time_to_top_speed"),
     volumeTank: integer("volume_tank"),
     fuelType: FuelType("fuel_type"),
     slots: integer("slots"),
@@ -120,11 +122,11 @@ export const transport = pgTable("transport", {
     showroom: Showroom("showroom"),
     driveType: DriveType("drive_type"),
     epp: boolean("epp"),
-    city: ShowroomCity("city"),
+    city: ShowroomCity("showroom_city"),
     country: CountryOrigin("country_origin"),
     stageCounter: integer("stage_counter"),
-    gosCostOld: integer("gos_cost_old").array(),
-    class: TransportClass("class"),
+    gosCostOld: integer("gos_cost_old").array().default([]),
+    transportClass: TransportClass("class"),
     units: integer("units"),
-    customization: json("customization").$type<TransportCustomization>(),
+    customization: jsonb("customization").$type<TransportCustomization>(),
 });

@@ -1,5 +1,5 @@
 {
-  "id": "4bfd87a6-1dd8-4a4b-b6f1-90c883814124",
+  "id": "fdf8049f-af3b-4c58-8e3b-341cc0f8eccb",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -43,21 +43,21 @@
           "primaryKey": false,
           "notNull": false
         },
-        "full_speed": {
-          "name": "full_speed",
+        "top_speed": {
+          "name": "top_speed",
           "type": "integer",
           "primaryKey": false,
           "notNull": false
         },
-        "speed_100_time": {
-          "name": "speed_100_time",
-          "type": "numeric",
+        "time_0_100": {
+          "name": "time_0_100",
+          "type": "real",
           "primaryKey": false,
           "notNull": false
         },
-        "speed_max_time": {
-          "name": "speed_max_time",
-          "type": "numeric",
+        "time_to_top_speed": {
+          "name": "time_to_top_speed",
+          "type": "real",
           "primaryKey": false,
           "notNull": false
         },
@@ -139,8 +139,8 @@
           "primaryKey": false,
           "notNull": false
         },
-        "city": {
-          "name": "city",
+        "showroom_city": {
+          "name": "showroom_city",
           "type": "showroom_city",
           "typeSchema": "public",
           "primaryKey": false,
@@ -159,53 +159,12 @@
           "primaryKey": false,
           "notNull": false
         },
-        "paint_inter": {
-          "name": "paint_inter",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "paint_first": {
-          "name": "paint_first",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "paint_second": {
-          "name": "paint_second",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "paint_third": {
-          "name": "paint_third",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "antichrome": {
-          "name": "antichrome",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "accessories": {
-          "name": "accessories",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "rims": {
-          "name": "rims",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "gos_cost_old": {
           "name": "gos_cost_old",
           "type": "integer[]",
           "primaryKey": false,
-          "notNull": false
+          "notNull": false,
+          "default": "'{}'"
         },
         "class": {
           "name": "class",
@@ -219,12 +178,26 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": false
+        },
+        "customization": {
+          "name": "customization",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {},
       "foreignKeys": {},
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
+      "uniqueConstraints": {
+        "transport_unique_name_unique": {
+          "name": "transport_unique_name_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "unique_name"
+          ]
+        }
+      },
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
@@ -716,8 +689,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.email_verifications": {
-      "name": "email_verifications",
+    "public.tokens": {
+      "name": "tokens",
       "schema": "",
       "columns": {
         "id": {
@@ -731,7 +704,7 @@
           "name": "token",
           "type": "text",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "user_id": {
           "name": "user_id",
@@ -739,18 +712,31 @@
           "primaryKey": false,
           "notNull": true
         },
+        "token_type": {
+          "name": "token_type",
+          "type": "token_type",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
         "expires_at": {
           "name": "expires_at",
           "type": "timestamp",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         }
       },
       "indexes": {},
       "foreignKeys": {
-        "email_verifications_user_id_users_id_fk": {
-          "name": "email_verifications_user_id_users_id_fk",
-          "tableFrom": "email_verifications",
+        "tokens_user_id_users_id_fk": {
+          "name": "tokens_user_id_users_id_fk",
+          "tableFrom": "tokens",
           "tableTo": "users",
           "columnsFrom": [
             "user_id"
@@ -763,7 +749,15 @@
         }
       },
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
+      "uniqueConstraints": {
+        "tokens_token_unique": {
+          "name": "tokens_token_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "token"
+          ]
+        }
+      },
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
@@ -821,7 +815,8 @@
         "MERCURY_AUTO",
         "ROFL",
         "WORLD_OF_AUTO",
-        "OGONEK"
+        "OGONEK",
+        "MIRBUS"
       ]
     },
     "public.showroom_city": {
@@ -864,7 +859,8 @@
         "TRUCK",
         "PICKUP",
         "CABRIOLET",
-        "MOTOCYCLE"
+        "MOTOCYCLE",
+        "MINIVAN"
       ]
     },
     "public.accessory_category": {
@@ -953,6 +949,15 @@
         "USER",
         "ADMIN",
         "MODERATOR"
+      ]
+    },
+    "public.token_type": {
+      "name": "token_type",
+      "schema": "public",
+      "values": [
+        "VERIFICATION",
+        "TWO_FACTOR",
+        "PASSWORD_RESET"
       ]
     }
   },

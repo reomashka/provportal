@@ -31,7 +31,8 @@ export class TransportService {
                 id: schema.transport.id,
                 name: schema.transport.name,
             })
-            .from(schema.transport);
+            .from(schema.transport)
+            .orderBy(schema.transport.id);
 
         return transportNames;
     }
@@ -43,7 +44,7 @@ export class TransportService {
         const transport = await this.db
             .select()
             .from(schema.transport)
-            .where(orm.eq(schema.transport.class, transportClass))
+            .where(orm.eq(schema.transport.transportClass, transportClass))
             .orderBy(schema.transport.price);
 
         return transport;

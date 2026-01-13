@@ -1,0 +1,1 @@
+ALTER TABLE "transport" DROP CONSTRAINT "transport_unique_name_unique";

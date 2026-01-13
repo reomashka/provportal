@@ -5,43 +5,15 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1766926325008,
-      "tag": "0000_clear_pet_avengers",
+      "when": 1768209143687,
+      "tag": "0000_abnormal_the_watchers",
       "breakpoints": true
     },
     {
       "idx": 1,
       "version": "7",
-      "when": 1766948390748,
-      "tag": "0001_new_spyke",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1766950191629,
-      "tag": "0002_cultured_cobalt_man",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1767637137682,
-      "tag": "0003_daffy_penance",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1767721966519,
-      "tag": "0004_steady_wither",
-      "breakpoints": true
-    },
-    {
-      "idx": 5,
-      "version": "7",
-      "when": 1767796325017,
-      "tag": "0005_many_mattie_franklin",
+      "when": 1768249052555,
+      "tag": "0001_panoramic_machine_man",
       "breakpoints": true
     }
   ]

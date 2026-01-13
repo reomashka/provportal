@@ -10,13 +10,13 @@ export class TransportController {
         return this.transportService.getAll(query);
     }
 
+    @Get("names")
+    async getNamesTransport() {
+        return await this.transportService.getNamesTransport();
+    }
+
     @Get(":id")
     async getCurrentTransport(@Param("id", ParseIntPipe) id: number) {
         return this.transportService.getCurrentTransport(id);
-    }
-
-    @Get("names")
-    async getNamesTransport() {
-        return this.transportService.getNamesTransport();
     }
 }
