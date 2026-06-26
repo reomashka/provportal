@@ -1,0 +1,102 @@
+$green: #34f091;
+$card-bg: #1e2229;
+$card-radius: 12px;
+
+.cardSpecifics {
+	@media (min-width: 992px) {
+		flex: 0 0 auto;
+		width: 33.333%;
+	}
+}
+
+.text-align {
+	&--center {
+		text-align: center;
+	}
+	&--left {
+		text-align: left;
+	}
+	&--right {
+		text-align: right;
+	}
+}
+
+.title {
+	color: var(--text-color-transport);
+	font-weight: var(--title-weight-transport);
+	font-size: var(--title-size-transport);
+	border-bottom: var(--title-border-bottom-transport);
+
+	margin: 15px 0;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	padding-bottom: 5px;
+}
+
+.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	word-wrap: break-word;
+	background-color: $card-bg;
+	border-radius: $card-radius;
+	border: 1px solid rgba($green, 0.2);
+	line-height: 1.6;
+	overflow: hidden;
+	padding: 20px;
+	box-shadow:
+		0 4px 6px rgba(0, 0, 0, 0.1),
+		0 1px 3px rgba(0, 0, 0, 0.08);
+	transition: all 0.3s ease;
+
+	&:hover {
+		transform: translateY(-5px);
+		box-shadow:
+			0 6px 12px rgba(0, 0, 0, 0.15),
+			0 2px 4px rgba(0, 0, 0, 0.1);
+		border-color: rgba($green, 0.4);
+	}
+}
+
+.table {
+	width: 100%;
+	margin-bottom: 1rem;
+	color: #e0e0e0;
+	border-radius: 8px;
+	overflow: hidden;
+	border-collapse: collapse;
+
+	& thead {
+		background-color: rgba($green, 0.1);
+		border-bottom: 2px solid $green;
+	}
+	th {
+		color: $green;
+		font-weight: 600;
+		text-transform: uppercase;
+		padding: 7px 15px;
+	}
+	td {
+		padding: 7px 5px;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	&.table-hover tbody tr:hover {
+		background-color: rgba($green, 0.05);
+		transition: background-color 0.3s ease;
+
+		> * {
+			color: $green;
+		}
+	}
+}
+
+@media (max-width: 768px) {
+	.card {
+		padding: 15px;
+	}
+	.table {
+		font-size: 11px;
+	}
+}

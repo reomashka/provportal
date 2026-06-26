@@ -1,0 +1,13 @@
+services:
+  frontend:
+    container_name: frontend-pp
+    build: .
+    networks:
+      - shared_net
+    expose:
+      - '9090'
+    restart: unless-stopped
+
+networks:
+  shared_net:
+    external: true

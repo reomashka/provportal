@@ -1,0 +1,181 @@
+@media (min-width: 992px) {
+	.cardSpecifics {
+		flex: 0 0 auto;
+		width: 33.33333333%;
+	}
+}
+
+.textCenter {
+	text-align: center !important;
+}
+
+.textLeft {
+	text-align: left;
+}
+
+.textRight {
+	text-align: right;
+}
+
+.title {
+	color: var(--text-color-transport);
+	font-weight: var(--title-weight-transport);
+	font-size: var(--title-size-transport);
+	border-bottom: var(--title-border-bottom-transport);
+
+	margin-bottom: 15px;
+	margin-top: 15px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	padding-bottom: 5px;
+}
+
+.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	word-wrap: break-word;
+	background-color: #1e2229;
+	border-radius: 12px;
+	border: 1px solid rgba(52, 240, 145, 0.2);
+	line-height: 1.6;
+	overflow: hidden;
+	padding: 20px;
+	box-shadow:
+		0 4px 6px rgba(0, 0, 0, 0.1),
+		0 1px 3px rgba(0, 0, 0, 0.08);
+	transition: all 0.3s ease;
+}
+
+.card:hover {
+	transform: translateY(-5px);
+	box-shadow:
+		0 6px 12px rgba(0, 0, 0, 0.15),
+		0 2px 4px rgba(0, 0, 0, 0.1);
+	border-color: rgba(52, 240, 145, 0.4);
+}
+
+.table {
+	width: 100%;
+	margin-bottom: 1rem;
+	color: #e0e0e0;
+	border-radius: 8px;
+	overflow: hidden;
+	border-collapse: collapse;
+}
+
+.table thead {
+	background-color: rgba(52, 240, 145, 0.1);
+	border-bottom: 2px solid #34f091;
+}
+
+.table th {
+	color: #34f091;
+	font-weight: 600;
+	text-transform: uppercase;
+	padding: 12px 15px;
+}
+
+.table td {
+	padding: 12px 15px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tableHover > tbody > tr:hover {
+	background-color: rgba(52, 240, 145, 0.05);
+	transition: background-color 0.3s ease;
+}
+
+.tableHover > tbody > tr:hover > * {
+	color: #34f091;
+}
+
+@media (max-width: 768px) {
+	.card {
+		padding: 15px;
+	}
+
+	.table {
+		font-size: 11px;
+	}
+}
+
+@media (max-width: 545px) {
+	.cardSpecifics {
+		width: 100% !important;
+		margin-bottom: 20px;
+	}
+
+	.card {
+		padding: 15px;
+		border-radius: 10px;
+	}
+
+	.title {
+		font-size: 1.1rem;
+		margin-bottom: 10px;
+		margin-top: 10px;
+	}
+
+	.table {
+		font-size: 14px;
+		display: block;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.table thead {
+		display: none;
+	}
+
+	.table tr {
+		display: block;
+		margin-bottom: 15px;
+		border-bottom: 2px solid rgba(52, 240, 145, 0.3);
+	}
+
+	.table td {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 8px 10px;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+	}
+
+	.table td:before {
+		content: attr(data-label);
+		font-weight: 600;
+		color: #34f091;
+		margin-right: 15px;
+		text-transform: uppercase;
+		font-size: 0.8em;
+	}
+
+	.tableHover > tbody > tr:hover {
+		background-color: transparent;
+	}
+
+	.tableHover > tbody > tr:hover > td {
+		color: #e0e0e0;
+	}
+
+	.tableHover > tbody > tr > td:hover {
+		color: #34f091;
+	}
+}
+
+// @media (max-width: 576px) {
+//   .card {
+//     padding: 12px;
+//   }
+
+//   .title {
+//     font-size: 1rem;
+//   }
+
+//   .table td {
+//     padding: 6px 8px;
+//     font-size: 13px;
+//   }
+// }
